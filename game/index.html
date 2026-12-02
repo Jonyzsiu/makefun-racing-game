@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Ridge Grand Prix — a top-down racing game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-box"><span class="hud-label">LAP</span><span id="hud-lap" class="hud-value">1/3</span></div>
+      <div class="hud-box"><span class="hud-label">POS</span><span id="hud-pos" class="hud-value">4th</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">0:00.00</span></div>
+      <div class="hud-box"><span class="hud-label">BEST LAP</span><span id="hud-best" class="hud-value">--:--.--</span></div>
+    </div>
+    <div id="hud-msg"></div>
+    <div class="hud-bottom">
+      <canvas id="minimap" width="220" height="150"></canvas>
+      <div id="speedo"><span id="hud-speed">0</span><span class="hud-unit">km/h</span></div>
+    </div>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="panel">
+      <p class="kicker">MAKE.FUN RACING &middot; ORIGINAL GAME</p>
+      <h1>Ember Ridge<br>Grand Prix</h1>
+      <p class="tagline">Three laps around a desert canyon circuit. Out-brake the field,
+      hold the racing line, and take the chequered flag.</p>
+      <div class="controls">
+        <div><kbd>&uarr;</kbd>/<kbd>W</kbd> accelerate</div>
+        <div><kbd>&darr;</kbd>/<kbd>S</kbd> brake / reverse</div>
+        <div><kbd>&larr;</kbd><kbd>&rarr;</kbd>/<kbd>A</kbd><kbd>D</kbd> steer</div>
+        <div><kbd>Space</kbd> handbrake drift</div>
+        <div><kbd>P</kbd> pause &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>R</kbd> restart</div>
+      </div>
+      <button id="btn-start" class="big-btn">Start race</button>
+      <p class="fine">4 drivers &middot; 3 laps &middot; Ember Ridge Circuit &middot; best lap wins the crowd</p>
+    </div>
+  </div>
+
+  <div id="countdown" class="overlay hidden">
+    <div id="cd-lights"><span></span><span></span><span></span></div>
+    <div id="cd-text">3</div>
+  </div>
+
+  <div id="finish" class="overlay hidden">
+    <div class="panel">
+      <p class="kicker">RACE COMPLETE</p>
+      <h1 id="finish-title">You win!</h1>
+      <p id="finish-sub" class="tagline"></p>
+      <table id="results"></table>
+      <button id="btn-again" class="big-btn">Race again (R)</button>
+      <p class="fine">Press R or click to restart</p>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel"><h1>Paused</h1><p class="tagline">Press P to resume &middot; R to restart</p></div>
+  </div>
+
+  <div id="selftest"></div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
